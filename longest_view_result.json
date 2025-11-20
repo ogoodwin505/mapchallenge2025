@@ -1,0 +1,37 @@
+{
+  "longest_view": {
+    "country": "Brazil",
+    "distance_km": 6938.9,
+    "start": {
+      "lon": -2.684848116440295,
+      "lat": 50.68885844793039
+    },
+    "end": {
+      "lon": -35.50931638554365,
+      "lat": -5.145090742764809
+    },
+    "azimuth": 217.5904007647957
+  },
+  "top_10_for_reference": [
+    {
+      "country": "Brazil",
+      "distance_km": 6938.9,
+      "start": {
+        "lon": -2.684848116440295,
+        "lat": 50.68885844793039
+      },
+      "azimuth": 217.5904007647957
+    }
+  ],
+  "metadata": {
+    "coastline_spacing_km": 100.0,
+    "coarse_check_interval_km": 100,
+    "fine_check_interval_m": 50,
+    "min_distance_threshold_km": 5000.0,
+    "method": "two_phase_perpendicular_outward",
+    "parallel_processing": true,
+    "num_cores": 22,
+    "total_scan_time_seconds": 71.34419989585876,
+    "total_views_found": 1
+  }
+}
