@@ -242,7 +242,7 @@ def check_ray_intersections(start_point, azimuth, max_distance_km, all_countries
     return None, None, None
 
 
-def check_single_point(point, coastline, uk_geom, all_countries, max_distance_km=20000, min_distance_km=7000.0):
+def check_single_point(point, coastline, uk_geom, all_countries, max_distance_km=20000, min_distance_km=7000.0, check_interval_m=50):
     """
     Check the perpendicular outward direction from a single coastline point.
     Uses two-phase checking: coarse filter first, then detailed check.
@@ -257,7 +257,7 @@ def check_single_point(point, coastline, uk_geom, all_countries, max_distance_km
 
     # Phase 2: Detailed check - only for promising paths
     country, distance, hit_point = check_ray_intersections(
-        point, azimuth, max_distance_km, all_countries
+        point, azimuth, max_distance_km, all_countries, check_interval_m=check_interval_m
     )
 
     if country and distance:
@@ -272,19 +272,19 @@ def check_single_point(point, coastline, uk_geom, all_countries, max_distance_km
     return None
 
 
-def process_point_worker(point, coastline, uk_geom, all_countries, max_distance_km=20000, min_distance_km=7000.0):
+def process_point_worker(point, coastline, uk_geom, all_countries, max_distance_km=20000, min_distance_km=7000.0, check_interval_m=50):
     """
     Worker function for parallel processing.
     Wraps check_single_point for use with multiprocessing.
     """
     try:
-        return check_single_point(point, coastline, uk_geom, all_countries, max_distance_km, min_distance_km)
+        return check_single_point(point, coastline, uk_geom, all_countries, max_distance_km, min_distance_km, check_interval_m)
     except Exception as e:
         print(f"Error processing point {point}: {e}")
         return None
 
 
-def main(spacing_km=100.0, min_threshold_km=7000.0):
+def main(spacing_km=100.0, min_threshold_km=7000.0, check_interval_m=50):
     """Main execution with systematic checking."""
     start_time = time.time()
 
@@ -294,6 +294,7 @@ def main(spacing_km=100.0, min_threshold_km=7000.0):
     print(f"Start time: {datetime.now().strftime('%H:%M:%S')}")
     print(f"Coastline spacing: {spacing_km} km")
     print(f"Coarse check threshold: {min_threshold_km} km")
+    print(f"Fine-grain check interval: {check_interval_m} m")
     print()
 
     # Load data
@@ -323,7 +324,7 @@ def main(spacing_km=100.0, min_threshold_km=7000.0):
     print("STEP 4: SYSTEMATIC SCAN (PARALLEL + TWO-PHASE)")
     print("  - Checking perpendicular outward direction from each point")
     print("  - Phase 1: Coarse check every 100km (quick filter)")
-    print("  - Phase 2: Detailed check every 50m (only if promising)")
+    print(f"  - Phase 2: Detailed check every {check_interval_m}m (only if promising)")
     num_cores = cpu_count()
     print(f"  - Using {num_cores} CPU cores")
     print("=" * 70)
@@ -339,7 +340,8 @@ def main(spacing_km=100.0, min_threshold_km=7000.0):
         uk_geom=uk_geom,
         all_countries=all_countries,
         max_distance_km=20000,
-        min_distance_km=min_threshold_km
+        min_distance_km=min_threshold_km,
+        check_interval_m=check_interval_m
     )
 
     # Process points in parallel
@@ -422,7 +424,7 @@ def main(spacing_km=100.0, min_threshold_km=7000.0):
         'metadata': {
             'coastline_spacing_km': float(spacing_km),
             'coarse_check_interval_km': 100,
-            'fine_check_interval_m': 50,
+            'fine_check_interval_m': int(check_interval_m),
             'min_distance_threshold_km': float(min_threshold_km),
             'method': 'two_phase_perpendicular_outward',
             'parallel_processing': True,
@@ -432,7 +434,9 @@ def main(spacing_km=100.0, min_threshold_km=7000.0):
         }
     }
 
-    output_file = 'longest_view_result.json'
+    # Generate unique filename with timestamp and parameters
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    output_file = f'longest_view_result_{timestamp}_spacing{spacing_km}km_check{check_interval_m}m_thresh{min_threshold_km}km.json'
     with open(output_file, 'w') as f:
         json.dump(json_data, f, indent=2)
 
@@ -459,6 +463,12 @@ if __name__ == '__main__':
         default=5000.0,
         help='Minimum distance threshold for coarse check in km (paths hitting land before this are filtered out)'
     )
+    parser.add_argument(
+        '--check-interval',
+        type=int,
+        default=50,
+        help='Fine-grain checking interval in meters along the ray path'
+    )
 
     args = parser.parse_args()
-    main(spacing_km=args.spacing, min_threshold_km=args.threshold)
+    main(spacing_km=args.spacing, min_threshold_km=args.threshold, check_interval_m=args.check_interval)

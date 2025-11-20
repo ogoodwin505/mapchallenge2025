@@ -1,0 +1,118 @@
+{
+  "longest_view": {
+    "country": "Antarctica",
+    "distance_km": 15657.5,
+    "start": {
+      "lon": -7.442449293376799,
+      "lat": 57.234630722909166
+    },
+    "end": {
+      "lon": -88.38033680692843,
+      "lat": -72.70285244996757
+    },
+    "azimuth": 207.8866848108872
+  },
+  "top_10_for_reference": [
+    {
+      "country": "Antarctica",
+      "distance_km": 15657.5,
+      "start": {
+        "lon": -7.442449293376799,
+        "lat": 57.234630722909166
+      },
+      "azimuth": 207.8866848108872
+    },
+    {
+      "country": "Antarctica",
+      "distance_km": 14283.5,
+      "start": {
+        "lon": -4.57382327408499,
+        "lat": 53.239975573020324
+      },
+      "azimuth": 202.78890859415125
+    },
+    {
+      "country": "Antarctica",
+      "distance_km": 14283.5,
+      "start": {
+        "lon": -4.575057561659027,
+        "lat": 53.240286653560254
+      },
+      "azimuth": 202.7890580201155
+    },
+    {
+      "country": "Antarctica",
+      "distance_km": 14283.5,
+      "start": {
+        "lon": -4.576291849233064,
+        "lat": 53.24059773410018
+      },
+      "azimuth": 202.7892074488918
+    },
+    {
+      "country": "Antarctica",
+      "distance_km": 14283.5,
+      "start": {
+        "lon": -4.5775261368071,
+        "lat": 53.2409088146401
+      },
+      "azimuth": 202.789356878741
+    },
+    {
+      "country": "Antarctica",
+      "distance_km": 14283.5,
+      "start": {
+        "lon": -4.578760424381136,
+        "lat": 53.24121989518003
+      },
+      "azimuth": 202.7895063129985
+    },
+    {
+      "country": "Antarctica",
+      "distance_km": 14283.5,
+      "start": {
+        "lon": -4.579994711955172,
+        "lat": 53.241530975719954
+      },
+      "azimuth": 202.78965574875411
+    },
+    {
+      "country": "Antarctica",
+      "distance_km": 14101.0,
+      "start": {
+        "lon": -7.351742631150902,
+        "lat": 57.55388034374802
+      },
+      "azimuth": 207.75281618013582
+    },
+    {
+      "country": "Antarctica",
+      "distance_km": 13961.75,
+      "start": {
+        "lon": -7.499036489950971,
+        "lat": 57.57493463828637
+      },
+      "azimuth": 206.75296974222204
+    },
+    {
+      "country": "Antarctica",
+      "distance_km": 13445.5,
+      "start": {
+        "lon": -4.581228999529209,
+        "lat": 53.24184205625988
+      },
+      "azimuth": 206.03424254167012
+    }
+  ],
+  "metadata": {
+    "coastline_spacing_km": 0.1,
+    "coarse_check_interval_km": 100,
+    "fine_check_interval_m": 250,
+    "min_distance_threshold_km": 7000.0,
+    "method": "two_phase_perpendicular_outward",
+    "parallel_processing": true,
+    "num_cores": 22,
+    "total_scan_time_seconds": 5751.937550783157,
+    "total_views_found": 1981
+  }
+}

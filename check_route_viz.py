@@ -77,7 +77,7 @@ def main():
         icon=folium.Icon(color='red', icon='stop')
     ).add_to(m)
 
-    # Add great circle route
+    # Add great circle route for longest view
     gc_points = create_great_circle_points(
         longest['start']['lon'], longest['start']['lat'],
         longest['end']['lon'], longest['end']['lat'],
@@ -87,10 +87,49 @@ def main():
     folium.PolyLine(
         gc_points,
         color='red',
-        weight=3,
-        opacity=0.8,
-        popup=f"Longest View: {longest['distance_km']:.0f} km to {longest['country']}"
+        weight=4,
+        opacity=0.9,
+        popup=f"#1 Longest View: {longest['distance_km']:.0f} km to {longest['country']}"
     ).add_to(m)
+
+    # Add top 10 views
+    colors = ['red', 'orangered', 'darkorange', 'orange', 'gold', 'yellow', 'greenyellow', 'lightgreen', 'lightblue', 'lightsteelblue']
+    top_10 = views_data.get('top_10_for_reference', [])
+
+    for i, view in enumerate(top_10):
+        # Calculate end point for this view
+        geod = Geod(ellps='WGS84')
+        end_lon, end_lat, _ = geod.fwd(
+            view['start']['lon'], view['start']['lat'],
+            view['azimuth'], view['distance_km'] * 1000
+        )
+
+        # Add start marker for top 10
+        folium.CircleMarker(
+            location=[view['start']['lat'], view['start']['lon']],
+            radius=5 if i == 0 else 3,
+            popup=f"<b>#{i+1}</b><br>Distance: {view['distance_km']:.0f} km<br>To: {view['country']}<br>Lat: {view['start']['lat']:.4f}<br>Lon: {view['start']['lon']:.4f}",
+            tooltip=f"#{i+1}: {view['distance_km']:.0f} km",
+            color=colors[i],
+            fill=True,
+            fillColor=colors[i],
+            fillOpacity=0.8
+        ).add_to(m)
+
+        # Add route line for top 10
+        gc_points_view = create_great_circle_points(
+            view['start']['lon'], view['start']['lat'],
+            end_lon, end_lat,
+            num_points=200
+        )
+
+        folium.PolyLine(
+            gc_points_view,
+            color=colors[i],
+            weight=3 if i == 0 else 2,
+            opacity=0.7 if i == 0 else 0.4,
+            popup=f"#{i+1}: {view['distance_km']:.0f} km to {view['country']}"
+        ).add_to(m)
 
     # Add layer control
     folium.LayerControl().add_to(m)

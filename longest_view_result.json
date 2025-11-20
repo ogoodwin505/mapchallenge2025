@@ -1,118 +1,118 @@
 {
   "longest_view": {
     "country": "Antarctica",
-    "distance_km": 14283.4,
+    "distance_km": 15657.5,
     "start": {
-      "lon": -4.578444380524252,
-      "lat": 53.2411402418677
+      "lon": -7.442449293376799,
+      "lat": 57.234630722909166
     },
     "end": {
-      "lon": -60.72146109521925,
-      "lat": -68.71404193062205
+      "lon": -88.38033680692843,
+      "lat": -72.70285244996757
     },
-    "azimuth": 202.78946805018245
+    "azimuth": 207.8866848108872
   },
   "top_10_for_reference": [
     {
       "country": "Antarctica",
-      "distance_km": 14283.4,
+      "distance_km": 15657.5,
       "start": {
-        "lon": -4.578444380524252,
-        "lat": 53.2411402418677
+        "lon": -7.442449293376799,
+        "lat": 57.234630722909166
       },
-      "azimuth": 202.78946805018245
+      "azimuth": 207.8866848108872
     },
     {
-      "country": "Falkland Is.",
-      "distance_km": 12574.75,
+      "country": "Antarctica",
+      "distance_km": 14283.5,
       "start": {
-        "lon": -4.754340204116869,
-        "lat": 52.78615161940072
+        "lon": -4.57382327408499,
+        "lat": 53.239975573020324
       },
-      "azimuth": 212.9618667452629
+      "azimuth": 202.78890859415125
     },
     {
-      "country": "Colombia",
-      "distance_km": 7719.35,
+      "country": "Antarctica",
+      "distance_km": 14283.5,
       "start": {
-        "lon": -1.3606281613922422,
-        "lat": 59.928438374193995
+        "lon": -4.575057561659027,
+        "lat": 53.240286653560254
       },
-      "azimuth": 259.2061088785771
+      "azimuth": 202.7890580201155
     },
     {
-      "country": "Venezuela",
-      "distance_km": 7709.75,
+      "country": "Antarctica",
+      "distance_km": 14283.5,
       "start": {
-        "lon": -1.6896016934326443,
-        "lat": 60.284112211027455
+        "lon": -4.576291849233064,
+        "lat": 53.24059773410018
       },
-      "azimuth": 254.5546091180218
+      "azimuth": 202.7892074488918
     },
     {
-      "country": "Venezuela",
-      "distance_km": 7709.25,
+      "country": "Antarctica",
+      "distance_km": 14283.5,
       "start": {
-        "lon": -1.6834114566047014,
-        "lat": 60.272988402171386
+        "lon": -4.5775261368071,
+        "lat": 53.2409088146401
       },
-      "azimuth": 254.54958979653128
+      "azimuth": 202.789356878741
     },
     {
-      "country": "Colombia",
-      "distance_km": 7687.3,
+      "country": "Antarctica",
+      "distance_km": 14283.5,
       "start": {
-        "lon": -1.646728640646079,
-        "lat": 59.51727085921698
+        "lon": -4.578760424381136,
+        "lat": 53.24121989518003
       },
-      "azimuth": 258.81745275635495
+      "azimuth": 202.7895063129985
     },
     {
-      "country": "Venezuela",
-      "distance_km": 7622.3,
+      "country": "Antarctica",
+      "distance_km": 14283.5,
       "start": {
-        "lon": -1.4161371531810651,
-        "lat": 60.604558132412635
+        "lon": -4.579994711955172,
+        "lat": 53.241530975719954
       },
-      "azimuth": 251.91851494440255
+      "azimuth": 202.78965574875411
     },
     {
-      "country": "Colombia",
-      "distance_km": 7571.5,
+      "country": "Antarctica",
+      "distance_km": 14101.0,
       "start": {
-        "lon": -5.11655665618584,
-        "lat": 51.84026820058717
+        "lon": -7.351742631150902,
+        "lat": 57.55388034374802
       },
-      "azimuth": 260.29983174407005
+      "azimuth": 207.75281618013582
     },
     {
-      "country": "Colombia",
-      "distance_km": 7535.65,
+      "country": "Antarctica",
+      "distance_km": 13961.75,
       "start": {
-        "lon": -5.642302377716035,
-        "lat": 56.287790585397865
+        "lon": -7.499036489950971,
+        "lat": 57.57493463828637
       },
-      "azimuth": 257.3962019979456
+      "azimuth": 206.75296974222204
     },
     {
-      "country": "Guyana",
-      "distance_km": 7495.6,
+      "country": "Antarctica",
+      "distance_km": 13445.5,
       "start": {
-        "lon": -1.5213756656577258,
-        "lat": 60.18431518868608
+        "lon": -4.581228999529209,
+        "lat": 53.24184205625988
       },
-      "azimuth": 244.7932098702222
+      "azimuth": 206.03424254167012
     }
   ],
   "metadata": {
-    "coastline_spacing_km": 1.0,
+    "coastline_spacing_km": 0.1,
     "coarse_check_interval_km": 100,
-    "fine_check_interval_m": 50,
-    "min_distance_threshold_km": 6500.0,
+    "fine_check_interval_m": 250,
+    "min_distance_threshold_km": 7000.0,
     "method": "two_phase_perpendicular_outward",
     "parallel_processing": true,
     "num_cores": 22,
-    "total_scan_time_seconds": 2666.3696019649506,
-    "total_views_found": 340
+    "total_scan_time_seconds": 5751.937550783157,
+    "total_views_found": 1981
   }
 }
