@@ -4,6 +4,7 @@ Shows the UK coastline used for sampling and the longest view route
 """
 
 import folium
+from folium import plugins
 import geopandas as gpd
 import json
 import numpy as np
@@ -93,6 +94,15 @@ def main():
 
     # Add layer control
     folium.LayerControl().add_to(m)
+
+    # Add scale bar
+    plugins.MeasureControl(
+        position='bottomleft',
+        primary_length_unit='kilometers',
+        secondary_length_unit='miles',
+        primary_area_unit='sqkilometers',
+        secondary_area_unit='sqmiles'
+    ).add_to(m)
 
     # Save map
     output_file = 'check_route.html'

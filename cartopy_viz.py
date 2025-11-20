@@ -8,6 +8,7 @@ import json
 from pyproj import Geod
 from matplotlib.patches import FancyBboxPatch
 import time
+import geopandas as gpd
 
 
 def create_great_circle_points(start_lon, start_lat, end_lon, end_lat, num_points=500):
@@ -122,8 +123,8 @@ def main():
         info_width, info_height,
         boxstyle="round,pad=0.01",
         transform=ax.transAxes,
-        facecolor='#0d1117',
-        edgecolor='#58a6ff',
+        facecolor='white',
+        edgecolor='#2c5282',
         linewidth=2,
         alpha=0.95,
         zorder=20
@@ -146,7 +147,7 @@ def main():
                 transform=ax.transAxes,
                 fontsize=9,
                 fontweight='bold',
-                color='#98c1d9',
+                color='#2c5282',
                 fontfamily='monospace',
                 zorder=21)
 
@@ -155,14 +156,132 @@ def main():
                 value,
                 transform=ax.transAxes,
                 fontsize=10,
-                color='#f8f9fa',
+                color='#1a202c',
                 fontfamily='monospace',
                 zorder=21)
 
         y_pos -= 0.042
 
+    # Add inset for start point (England)
     t0 = time.time()
-    plt.savefig("cartopytest.png", dpi=150, facecolor='#0a1628')
+    # Use Lambert Conformal Conic centered on the UK for better local representation
+    uk_proj = ccrs.LambertConformal(
+        central_longitude=longest['start']['lon'],
+        central_latitude=longest['start']['lat'],
+        standard_parallels=(50, 55)
+    )
+    inset_start = fig.add_axes([0.72, 0.68, 0.25, 0.25], projection=uk_proj)
+    inset_start.set_extent([
+        longest['start']['lon'] - 2, longest['start']['lon'] + 2,
+        longest['start']['lat'] - 1.5, longest['start']['lat'] + 1.5
+    ], crs=ccrs.PlateCarree())
+
+    inset_start.add_feature(cfeature.LAND.with_scale('10m'), facecolor='#e8f4ea', edgecolor='#333333', linewidth=0.3)
+    inset_start.add_feature(cfeature.OCEAN, facecolor='#d4e9f7')
+    inset_start.add_feature(cfeature.COASTLINE.with_scale('10m'), linewidth=0.6, edgecolor='#555555')
+    inset_start.add_feature(cfeature.BORDERS.with_scale('10m'), linestyle=':', linewidth=0.4, edgecolor='#666666')
+
+    # Load Natural Earth populated places for labels
+    try:
+        places = gpd.read_file('ne_10m_populated_places_simple.shp')
+        # Filter places within the inset extent
+        places_in_view = places.cx[
+            longest['start']['lon'] - 2:longest['start']['lon'] + 2,
+            longest['start']['lat'] - 1.5:longest['start']['lat'] + 1.5
+        ]
+        # Sort by population and show top cities
+        if 'pop_max' in places_in_view.columns:
+            places_in_view = places_in_view.sort_values('pop_max', ascending=False).head(5)
+
+        for idx, place in places_in_view.iterrows():
+            if place.geometry:
+                inset_start.text(place.geometry.x, place.geometry.y + 0.1, place['name'],
+                                fontsize=7, transform=ccrs.PlateCarree(),
+                                ha='center', va='bottom', color='#1a202c',
+                                fontweight='bold',
+                                bbox=dict(boxstyle='round,pad=0.2', facecolor='white',
+                                         edgecolor='#cbd5e0', alpha=0.8, linewidth=0.5))
+    except Exception as e:
+        print(f"Could not load place names for start inset: {e}")
+
+    # Mark start point
+    inset_start.plot(longest['start']['lon'], longest['start']['lat'],
+                     marker='o', markersize=8, color='#2d7a3e',
+                     markeredgecolor='white', markeredgewidth=1.5,
+                     transform=ccrs.PlateCarree(), zorder=10)
+
+    # Label
+    inset_start.text(0.5, 0.95, 'START POINT', transform=inset_start.transAxes,
+                     ha='center', fontsize=8, fontweight='bold', color='#2d7a3e',
+                     bbox=dict(boxstyle='round,pad=0.3', facecolor='white',
+                              edgecolor='#2d7a3e', linewidth=1.5))
+
+    # Add inset for end point (Antarctica)
+    # Use Antarctic Polar Stereographic for Antarctica
+    antarctic_proj = ccrs.SouthPolarStereo(central_longitude=longest['end']['lon'])
+    inset_end = fig.add_axes([0.72, 0.05, 0.25, 0.25], projection=antarctic_proj)
+    inset_end.set_extent([
+        longest['end']['lon'] - 8, longest['end']['lon'] + 8,
+        longest['end']['lat'] - 3, longest['end']['lat'] + 3
+    ], crs=ccrs.PlateCarree())
+
+    inset_end.add_feature(cfeature.LAND.with_scale('10m'), facecolor='#e8f4ea', edgecolor='#333333', linewidth=0.3)
+    inset_end.add_feature(cfeature.OCEAN, facecolor='#d4e9f7')
+    inset_end.add_feature(cfeature.COASTLINE.with_scale('10m'), linewidth=0.6, edgecolor='#555555')
+    inset_end.add_feature(cfeature.BORDERS.with_scale('10m'), linestyle=':', linewidth=0.4, edgecolor='#666666')
+
+    # Load Natural Earth populated places for labels
+    try:
+        places = gpd.read_file('ne_10m_populated_places_simple.shp')
+        # Filter places within the inset extent
+        places_in_view = places.cx[
+            longest['end']['lon'] - 3:longest['end']['lon'] + 3,
+            longest['end']['lat'] - 2:longest['end']['lat'] + 2
+        ]
+        # Sort by population and show top cities
+        if 'pop_max' in places_in_view.columns:
+            places_in_view = places_in_view.sort_values('pop_max', ascending=False).head(5)
+
+        for idx, place in places_in_view.iterrows():
+            if place.geometry:
+                inset_end.text(place.geometry.x, place.geometry.y + 0.1, place['name'],
+                              fontsize=7, transform=ccrs.PlateCarree(),
+                              ha='center', va='bottom', color='#1a202c',
+                              fontweight='bold',
+                              bbox=dict(boxstyle='round,pad=0.2', facecolor='white',
+                                       edgecolor='#cbd5e0', alpha=0.8, linewidth=0.5))
+    except Exception as e:
+        print(f"Could not load place names for end inset: {e}")
+
+    # Mark end point
+    inset_end.plot(longest['end']['lon'], longest['end']['lat'],
+                   marker='o', markersize=8, color='#c53030',
+                   markeredgecolor='white', markeredgewidth=1.5,
+                   transform=ccrs.PlateCarree(), zorder=10)
+
+    # Label
+    inset_end.text(0.5, 0.95, 'END POINT', transform=inset_end.transAxes,
+                   ha='center', fontsize=8, fontweight='bold', color='#c53030',
+                   bbox=dict(boxstyle='round,pad=0.3', facecolor='white',
+                            edgecolor='#c53030', linewidth=1.5))
+
+    print(f"⏱️  Create insets: {time.time() - t0:.2f}s")
+
+    # Add title and subtitle
+    fig.text(0.5, 0.96, 'A long swim?',
+             ha='center', fontsize=20, fontweight='bold', color='#1a202c')
+
+    fig.text(0.5, 0.92,
+             f'Great circle from Wales to Antarctica: {longest["distance_km"]:.0f} km, crossing no land',
+             ha='center', fontsize=11, color='#4a5568', style='italic')
+
+    # Add attribution at bottom
+    fig.text(0.5, 0.02,
+             'Made with Natural Earth 1:10m scale data (vector coastlines and raster relief)',
+             ha='center', fontsize=7, color='#718096')
+
+    t0 = time.time()
+    plt.savefig("cartopy_viz.png", dpi=150, facecolor='white', bbox_inches='tight')
     print(f"⏱️  Save figure: {time.time() - t0:.2f}s")
 
     print(f"\n🏁 TOTAL TIME: {time.time() - start_time:.2f}s")
